@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Tasks"
+  short_description: "Break an ETL plan into dependency-ordered tasks with acceptance "
+  default_prompt: "Use $etlkit-tasks to work on the current ETL feature."

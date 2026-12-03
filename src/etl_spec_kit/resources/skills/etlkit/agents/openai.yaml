@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Kit"
+  short_description: "Route an ETL request through specification, implementation and a"
+  default_prompt: "Use $etlkit to work on the current ETL feature."

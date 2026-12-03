@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Converge"
+  short_description: "Verify ETL implementation against acceptance cases and close rea"
+  default_prompt: "Use $etlkit-converge to work on the current ETL feature."

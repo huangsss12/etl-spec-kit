@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Implement"
+  short_description: "Implement ETL code and meaningful tests from the agreed specific"
+  default_prompt: "Use $etlkit-implement to work on the current ETL feature."

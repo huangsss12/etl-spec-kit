@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etl-spec-kit"
+version = "0.2.0"
+description = "Installable, agent-native skills for specification-driven ETL development"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+keywords = ["etl", "skills", "agents", "spec-driven", "data-engineering"]
+
+[project.urls]
+Repository = "https://github.com/huangsss12/etl-spec-kit"
+
+[project.scripts]
+etl-spec-kit = "etl_spec_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+etl_spec_kit = ["resources/**/*"]

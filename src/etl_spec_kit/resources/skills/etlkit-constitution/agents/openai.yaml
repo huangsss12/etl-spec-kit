@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Constitution"
+  short_description: "Set the project principles for ETL data contracts, quality and o"
+  default_prompt: "Use $etlkit-constitution to work on the current ETL feature."

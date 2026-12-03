@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Specify"
+  short_description: "Turn business requirements into an ETL spec with concrete accept"
+  default_prompt: "Use $etlkit-specify to work on the current ETL feature."

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "mode": "batch",
+  "sources": [
+    {
+      "name": "TODO_CONFIRM",
+      "grain": [
+        "record_id"
+      ],
+      "fields": [
+        {
+          "name": "record_id",
+          "type": "TODO_CONFIRM",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "target": {
+    "name": "TODO_CONFIRM",
+    "grain": [
+      "record_id"
+    ],
+    "fields": [
+      {
+        "name": "record_id",
+        "type": "TODO_CONFIRM",
+        "nullable": false
+      }
+    ]
+  }
+}

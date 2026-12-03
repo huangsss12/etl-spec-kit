@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Plan"
+  short_description: "Design contracts, mappings, load semantics and quality for any E"
+  default_prompt: "Use $etlkit-plan to work on the current ETL feature."

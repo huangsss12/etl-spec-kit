@@ -6,11 +6,29 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
+      - name: Install package and bundled skills
+        run: python -m pip install .
+      - name: Verify installer, CLI and skill resources
+        run: python -m unittest discover -s tests -v
       - name: Validate example delivery
         run: python scripts/validate_etl.py examples/store-daily-net-sales
+      - name: Verify console entry point
+        run: etl-spec-kit --version
+      - name: Build distribution
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: python -m pip wheel --no-deps . --wheel-dir dist
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        with:
+          name: etl-spec-kit-wheel
+          path: dist/*.whl

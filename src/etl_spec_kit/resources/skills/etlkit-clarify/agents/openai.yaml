@@ -1,0 +1,4 @@
+interface:
+  display_name: "ETL Clarify"
+  short_description: "Resolve ETL ambiguities and record decisions with their source e"
+  default_prompt: "Use $etlkit-clarify to work on the current ETL feature."

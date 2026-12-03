@@ -1,3 +1,4 @@
+# Documentation defaults. The installed CLI stores project state in .etlkit/project.json.
 project:
   name: etl-spec-kit
   language: zh-CN
@@ -7,14 +8,18 @@ project:
   scheduler: TODO_CONFIRM
   adapter: TODO_CONFIRM
   delivery_mode: plan
-  output_contract:
-    - 01_requirement_understanding.md
-    - 02_target_table_ddl.sql
-    - 03_pseudocode.md
-    - 04_etl.sql
+  feature_artifacts:
+    - spec.md
+    - clarifications.md
+    - plan.md
+    - contract.json
+    - quality.md
+    - tasks.md
+    - runbook.md
+    - validation.md
+  implementation: adapter_specific
+  tests: adapter_specific
 rules:
   unknown_marker: TODO_CONFIRM
-  forbidden_etl_patterns:
-    - "(?i)SELECT\\s+\\*"
   incremental_window: left_closed_right_open
-  production_execution: disabled
+  deployment: requires_project_authorization
