@@ -40,6 +40,13 @@ class KitTests(unittest.TestCase):
         self.assertEqual(inspect_skills(self.root / ".claude/skills"), [])
         self.assertFalse((self.root / ".agents").exists())
 
+    def test_installed_files_keep_normal_permissions_and_no_staging_directory(self):
+        install_skills(self.root)
+        self.assertEqual(sorted(p.name for p in self.root.iterdir()), skill_names())
+        if sys.platform != "win32":
+            self.assertTrue((self.root / "etlkit").stat().st_mode & 0o055)
+            self.assertTrue((self.root / "etlkit/SKILL.md").stat().st_mode & 0o044)
+
     def test_codex_home_override_is_only_global(self):
         with patch.dict("os.environ", {"CODEX_HOME": str(self.root / "custom")}):
             self.assertEqual(skill_destination(self.root, "codex", True), self.root / "custom/skills")

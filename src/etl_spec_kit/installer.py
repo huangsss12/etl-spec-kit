@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 import shutil
-import tempfile
+import uuid
 from pathlib import Path
 
 from . import __version__
@@ -65,8 +65,12 @@ def install_skills(destination: Path, selected: list[str] | None = None) -> list
         if record.get("name") != name or record.get("files") != hashes(target):
             raise ValueError(f"Skill has local changes; preserve or move it before updating: {target}")
     destination.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="etlkit-", dir=destination) as tmp:
-        stage = Path(tmp)
+    # Windows Python 3.13 gives mkdtemp() an owner-only ACL. Keeping it on
+    # directories renamed into an agent's skill path blocks sandbox readers.
+    # A unique ordinary directory inherits the destination's access policy.
+    stage = destination / (".etlkit-stage-" + uuid.uuid4().hex)
+    stage.mkdir()
+    try:
         for name in names:
             target = stage / name
             shutil.copytree(SKILLS / name, target)
@@ -84,6 +88,8 @@ def install_skills(destination: Path, selected: list[str] | None = None) -> list
                 if backup.exists():
                     backup.rename(target)
                 raise
+    finally:
+        shutil.rmtree(stage)
     return names
 
 
